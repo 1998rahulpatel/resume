@@ -1,382 +1,640 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rahul Kumar Patel - Resume</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" integrity="sha512-GWzVrcGlo0TxTRvz9ttioyYJ+Wwk9Ck0G81D+eO63BaqHaJ3YZX9wuqjwgfcV/MrB2PhaVX9DkYVhbFpStnqpQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"
+      integrity="sha512-GWzVrcGlo0TxTRvz9ttioyYJ+Wwk9Ck0G81D+eO63BaqHaJ3YZX9wuqjwgfcV/MrB2PhaVX9DkYVhbFpStnqpQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
     <style>
-        /* Smooth fade-in effect for the header */
-        @keyframes fadeInUp {
-            0% {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
+      /* Smooth fade-in effect for the header */
+      @keyframes fadeInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(20px);
         }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
 
-        .animate-fade-up {
-            animation: fadeInUp 1.2s ease-out;
-        }
+      .animate-fade-up {
+        animation: fadeInUp 1.2s ease-out;
+      }
 
-        /* Background gradient animation */
-        @keyframes gradientMove {
-            0% {
-                background-position: 0% 50%;
-            }
-            50% {
-                background-position: 100% 50%;
-            }
-            100% {
-                background-position: 0% 50%;
-            }
+      /* Background gradient animation */
+      @keyframes gradientMove {
+        0% {
+          background-position: 0% 50%;
         }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
 
-        .gradient-animated {
-            background: linear-gradient(90deg, #ffffff, #06b6d4, #22c55e);
-            background-size: 200% 200%;
-            animation: gradientMove 6s ease infinite;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+      .gradient-animated {
+        background: linear-gradient(90deg, #ffffff, #06b6d4, #22c55e);
+        background-size: 200% 200%;
+        animation: gradientMove 6s ease infinite;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
 
-        /* Button hover effects */
-        .button-hover-effect {
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-            transition: all 0.3s ease;
-        }
+      /* Button hover effects */
+      .button-hover-effect {
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        transition: all 0.3s ease;
+      }
 
-        .button-hover-effect::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 300%;
-            height: 100%;
-            background: linear-gradient(120deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0));
-            transform: skewX(-30deg);
-            transition: 0.5s;
-            z-index: -1;
-        }
+      .button-hover-effect::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 300%;
+        height: 100%;
+        background: linear-gradient(
+          120deg,
+          rgba(255, 255, 255, 0.2),
+          rgba(255, 255, 255, 0)
+        );
+        transform: skewX(-30deg);
+        transition: 0.5s;
+        z-index: -1;
+      }
 
-        .button-hover-effect:hover::before {
-            left: -50%;
-        }
+      .button-hover-effect:hover::before {
+        left: -50%;
+      }
 
-        .button-hover-effect:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-        }
+      .button-hover-effect:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
 
-        /* Section heading animation */
-        .heading-effect {
-            position: relative;
-            display: inline-block;
-        }
+      /* Section heading animation */
+      .heading-effect {
+        position: relative;
+        display: inline-block;
+      }
 
-        .heading-effect::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, #4f46e5, #06b6d4);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.3s ease-in-out;
-        }
+      .heading-effect::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, #4f46e5, #06b6d4);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease-in-out;
+      }
 
-        .heading-effect:hover::after {
-            transform: scaleX(1);
-        }
+      .heading-effect:hover::after {
+        transform: scaleX(1);
+      }
 
-        /* Card hover effect */
-        .card-hover-effect {
-            transition: all 0.3s ease;
-            border-left: 4px solid transparent;
-        }
+      /* Card hover effect */
+      .card-hover-effect {
+        transition: all 0.3s ease;
+        border-left: 4px solid transparent;
+      }
 
-        .card-hover-effect:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            border-left-color: #4f46e5;
-        }
+      .card-hover-effect:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        border-left-color: #4f46e5;
+      }
 
-        /* Timeline effect for experience */
-        .timeline-item {
-            position: relative;
-            padding-left: 2rem;
-        }
+      /* Timeline effect for experience */
+      .timeline-item {
+        position: relative;
+        padding-left: 2rem;
+      }
 
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 2px;
-            height: 100%;
-            background: linear-gradient(to bottom, #4f46e5, #06b6d4);
-        }
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 2px;
+        height: 100%;
+        background: linear-gradient(to bottom, #4f46e5, #06b6d4);
+      }
 
-        .timeline-dot {
-            position: absolute;
-            left: -8px;
-            top: 5px;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: #4f46e5;
-            border: 3px solid #e5e7eb;
-        }
+      .timeline-dot {
+        position: absolute;
+        left: -8px;
+        top: 5px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #4f46e5;
+        border: 3px solid #e5e7eb;
+      }
     </style>
-</head>
-<body class="bg-gray-50 text-gray-800 font-sans antialiased">
-
+  </head>
+  <body class="bg-gray-50 text-gray-800 font-sans antialiased">
     <!-- Icons at original place (visible only on larger screens) -->
     <div class="hidden sm:flex fixed top-4 right-4 space-x-6 z-10">
-        <!-- GitHub -->
-        <a href="https://github.com/1998rahulpatel" target="_blank" class="text-gray-300 hover:text-gray-950 transition-colors text-xl">
-            <i class="fab fa-github"></i>
-        </a>
-        <!-- LinkedIn -->
-        <a href="https://linkedin.com/in/1998rahulpatel" target="_blank" class="text-gray-300 hover:text-blue-400 transition-colors text-xl">
-            <i class="fab fa-linkedin"></i>
-        </a>
-        <!-- WhatsApp -->
-        <a href="https://wa.me/7770944694" target="_blank" class="text-gray-300 hover:text-green-300 transition-colors text-xl">
-            <i class="fab fa-whatsapp"></i>
-        </a>
+      <!-- GitHub -->
+      <a
+        href="https://github.com/1998rahulpatel"
+        target="_blank"
+        class="text-gray-300 hover:text-gray-950 transition-colors text-xl"
+      >
+        <i class="fab fa-github"></i>
+      </a>
+      <!-- LinkedIn -->
+      <a
+        href="https://linkedin.com/in/1998rahulpatel"
+        target="_blank"
+        class="text-gray-300 hover:text-blue-400 transition-colors text-xl"
+      >
+        <i class="fab fa-linkedin"></i>
+      </a>
+      <!-- WhatsApp -->
+      <a
+        href="https://wa.me/7770944694"
+        target="_blank"
+        class="text-gray-300 hover:text-green-300 transition-colors text-xl"
+      >
+        <i class="fab fa-whatsapp"></i>
+      </a>
     </div>
 
     <!-- Header Section -->
-    <header class="bg-gradient-to-r from-blue-700 to-blue-900 text-white py-12 text-center animate-fade-up">
-        <div class="container mx-auto px-4">
-            <h1 class="text-4xl font-bold mb-2 gradient-animated sm:text-3xl md:text-4xl">Rahul Kumar Patel</h1>
-            <div class="flex flex-wrap justify-center gap-4 text-sm mb-4">
-                <a href="mailto:rahulpatel.ji@outlook.com" class="flex items-center hover:text-blue-200 transition-colors">
-                    <i class="fas fa-envelope mr-2"></i> rahulpatel.ji@outlook.com
-                </a>
-                <a href="tel:+917770944694" class="flex items-center hover:text-blue-200 transition-colors">
-                    <i class="fas fa-phone mr-2"></i> +917770944694
-                </a>
-                <a href="https://www.google.com/maps?q=Pune,+India" target="_blank" class="flex items-center hover:text-blue-200 transition-colors">
-                    <i class="fas fa-map-marker-alt mr-2"></i> Pune, India
-                </a>
-            </div>
-            <p class="text-lg max-w-3xl mx-auto px-4 sm:text-base md:text-lg">
-                Dynamic Software Engineer with 4 years of experience in developing scalable solutions, creating responsive web interfaces, and integrating APIs. Committed to high quality software development.
-            </p>
+    <header
+      class="bg-gradient-to-r from-blue-700 to-blue-900 text-white py-12 text-center animate-fade-up"
+    >
+      <div class="container mx-auto px-4">
+        <h1
+          class="text-4xl font-bold mb-2 gradient-animated sm:text-3xl md:text-4xl"
+        >
+          Rahul Kumar Patel
+        </h1>
+        <div class="flex flex-wrap justify-center gap-4 text-sm mb-4">
+          <a
+            href="mailto:rahulpatel.ji@outlook.com"
+            class="flex items-center hover:text-blue-200 transition-colors"
+          >
+            <i class="fas fa-envelope mr-2"></i> rahulpatel.ji@outlook.com
+          </a>
+          <a
+            href="tel:+917770944694"
+            class="flex items-center hover:text-blue-200 transition-colors"
+          >
+            <i class="fas fa-phone mr-2"></i> +917770944694
+          </a>
+          <a
+            href="https://www.google.com/maps?q=Pune,+India"
+            target="_blank"
+            class="flex items-center hover:text-blue-200 transition-colors"
+          >
+            <i class="fas fa-map-marker-alt mr-2"></i> Pune, India
+          </a>
         </div>
+        <p class="text-lg max-w-3xl mx-auto px-4 sm:text-base md:text-lg">
+          Dynamic Software Engineer with 6 years of experience in developing
+          Java-based backend services, REST APIs, microservices, and responsive
+          web applications across the banking, enterprise communications, and
+          digital commerce domains. Proficient in Java, Spring Boot,
+          ActiveMQ/JMS, XML data binding, React.js, TypeScript, Node.js, SQL,
+          AWS Lambda, and DynamoDB. Experienced in service integration,
+          application troubleshooting, and automated unit testing.
+        </p>
+      </div>
     </header>
 
     <!-- Main Content -->
     <main class="container mx-auto px-4 py-8 max-w-5xl">
+      <!-- Professional Experience -->
+      <section class="mb-12">
+        <h2
+          class="text-3xl font-bold text-gray-800 mb-6 heading-effect sm:text-2xl"
+        >
+          Professional Experience
+        </h2>
 
-        <!-- Professional Experience -->
-        <section class="mb-12">
-            <h2 class="text-3xl font-bold text-gray-800 mb-6 heading-effect sm:text-2xl">Professional Experience</h2>
-
-            <div class="mb-8 card-hover-effect bg-white rounded-xl shadow-md overflow-hidden p-6 timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-2">
-                    <h3 class="text-xl font-bold text-gray-800">eGain Communication Pvt. Ltd.</h3>
-                    <p class="text-gray-600 font-medium">August 2022 - February 2025</p>
-                </div>
-                <p class="text-blue-600 font-semibold mb-4">Software Engineer 1</p>
-                <ul class="space-y-3">
-                    <li class="flex">
-                        <span class="text-blue-500 mr-2">•</span>
-                        <span><strong>User Interface Development:</strong> Implemented responsive user interfaces using React.js, ensuring a seamless user experience across various devices and screen sizes, optimizing front-end performance and accessibility.</span>
-                    </li>
-                    <li class="flex">
-                        <span class="text-blue-500 mr-2">•</span>
-                        <span><strong>API Development:</strong> Developed and maintained RESTful APIs using Java and JavaScript, enabling efficient communication between the front-end and back-end systems. Applied best practices to ensure high availability and scalability of the APIs.</span>
-                    </li>
-                    <li class="flex">
-                        <span class="text-blue-500 mr-2">•</span>
-                        <span><strong>Database Management:</strong> Managed databases like SQL Server and DynamoDB, focusing on data integrity, scalability, and performance optimization. Collaborated with the team to implement efficient database queries, migrations, and maintenance.</span>
-                    </li>
-                    <li class="flex">
-                        <span class="text-blue-500 mr-2">•</span>
-                        <span><strong>Unit Testing:</strong> Conducted comprehensive unit testing using JUnit, ensuring application reliability, stability, and performance. Applied various testing methodologies to validate the functionality of APIs and user interfaces.</span>
-                    </li>
-                    <li class="flex">
-                        <span class="text-blue-500 mr-2">•</span>
-                        <span><strong>AWS Lambda & Cloud Deployment:</strong> Deployed, executed, and optimized AWS Lambda functions using Java and Node.js, ensuring efficient debugging and high operational performance. Utilized AWS services to build and maintain scalable, cloud-based applications.</span>
-                    </li>
-                    <li class="flex">
-                        <span class="text-blue-500 mr-2">•</span>
-                        <span><strong>Troubleshooting & Customer Solutions:</strong> Actively resolved software defects and customer-reported issues by leveraging strong troubleshooting skills. Provided timely, customer-focused solutions, ensuring minimal downtime and a smooth user experience.</span>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="card-hover-effect bg-white rounded-xl shadow-md overflow-hidden p-6 timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-2">
-                    <h3 class="text-xl font-bold text-gray-800">Cognizant Technology Solutions</h3>
-                    <p class="text-gray-600 font-medium">January 2021 - July 2022</p>
-                </div>
-                <p class="text-blue-600 font-semibold mb-4">Programmer Analyst</p>
-                <ul class="space-y-3">
-                    <li class="flex">
-                        <span class="text-blue-500 mr-2">•</span>
-                        <span><strong>API Development:</strong> Developed and maintained RESTful APIs using Spring Boot and Node.js, ensuring scalability and high performance.</span>
-                    </li>
-                    <li class="flex">
-                        <span class="text-blue-500 mr-2">•</span>
-                        <span><strong>User Interface Development:</strong> Configured and customized the new DirecTV UI to meet client requirements, ensuring a seamless and responsive experience.</span>
-                    </li>
-                    <li class="flex">
-                        <span class="text-blue-500 mr-2">•</span>
-                        <span><strong>Database Management:</strong> Supported database migration of AT&T catalog products to Commerce Tools, optimizing query performance and ensuring data integrity.</span>
-                    </li>
-                    <li class="flex">
-                        <span class="text-blue-500 mr-2">•</span>
-                        <span><strong>Unit Testing:</strong> Used Postman for API testing and implemented test scripts to validate backend functionality. Also, wrote JUnit test cases to ensure code reliability and maintainability.</span>
-                    </li>
-                    <li class="flex">
-                        <span class="text-blue-500 mr-2">•</span>
-                        <span><strong>Cloud Deployment & Integration:</strong> Assisted in migrating AT&T catalog products to Commerce Tools, leveraging cloud solutions for scalability.</span>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Education -->
-        <section class="mb-12">
-            <h2 class="text-3xl font-bold text-gray-800 mb-6 heading-effect sm:text-2xl">Education</h2>
-            <div class="card-hover-effect bg-white rounded-xl shadow-md overflow-hidden p-6">
-                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline">
-                    <h3 class="text-xl font-bold text-gray-800">Gyan Ganga College of Technology</h3>
-                    <p class="text-gray-600 font-medium">August 2016 - August 2020</p>
-                </div>
-                <p class="text-blue-600 font-semibold">Bachelor of Engineering (Computer Science)</p>
-                <p class="mt-2"><strong>CGPA:</strong> 8.02</p>
-            </div>
-        </section>
-
-        <!-- Technical Skills -->
-        <section class="mb-12">
-            <h2 class="text-3xl font-bold text-gray-800 mb-6 heading-effect sm:text-2xl">Technical Skills</h2>
-            <div class="card-hover-effect bg-white rounded-xl shadow-md overflow-hidden p-6">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                        <h3 class="font-bold text-lg text-gray-700 mb-2">
-							<i class="fas fa-code text-blue-500 mr-2"></i>
-							Languages & Frameworks
-						</h3>
-                        <ul class="space-y-1">
-                            <li class="flex items-center">
-                                <span class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
-                                <span>Java, Spring, JavaScript</span>
-                            </li>
-                            <li class="flex items-center">
-                                <span class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
-                                <span>React.js, Node.js, SQL</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-lg text-gray-700 mb-2">
-							<i class="fas fa-cogs text-blue-500 mr-2"></i>
-							Technologies & Tools
-						</h3>
-                        <ul class="space-y-1">
-                            <li class="flex items-center">
-                                <span class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
-                                <span>AWS, Microsoft SQL Server</span>
-                            </li>
-                            <li class="flex items-center">
-                                <span class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
-                                <span>GitHub, Jira, JMeter, Jenkins</span>
-                            </li>
-                            <li class="flex items-center">
-                                <span class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
-                                <span>Postman, Terraform</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Certifications -->
-        <section class="mb-12">
-            <h2 class="text-3xl font-bold text-gray-800 mb-6 heading-effect sm:text-2xl">Certifications</h2>
-            <div class="card-hover-effect bg-white rounded-xl shadow-md overflow-hidden p-6">
-                <ul class="space-y-4">
-                    <li class="flex items-start">
-                        <span class="text-blue-500 mr-3 mt-1"><i class="fas fa-certificate"></i></span>
-                        <div>
-                            <h3 class="font-bold text-gray-800">Build REST API with Spring Boot & Spring Data JPA</h3>
-                            <p class="text-gray-600">April 2022 - May 2022</p>
-                            <p class="text-gray-700 mt-1">Completed Spring Boot and Spring Data JPA Udemy Course.</p>
-                        </div>
-                    </li>
-                    <li class="flex items-start">
-                        <span class="text-blue-500 mr-3 mt-1"><i class="fas fa-certificate"></i></span>
-                        <div>
-                            <h3 class="font-bold text-gray-800">Spring MVC Udemy Certification</h3>
-                            <p class="text-gray-600">August 2021 - October 2021</p>
-                            <p class="text-gray-700 mt-1">Completed Spring MVC Udemy Course.</p>
-                        </div>
-                    </li>
-                    <li class="flex items-start">
-                        <span class="text-blue-500 mr-3 mt-1"><i class="fas fa-certificate"></i></span>
-                        <div>
-                            <h3 class="font-bold text-gray-800">Certified Advanced Java Programmer</h3>
-                            <p class="text-gray-600">November 2018 - December 2018</p>
-                            <p class="text-gray-700 mt-1">Completed Advanced Java training during college.</p>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Download Resume Button -->
-        <div class="text-center mt-8">
-            <a href="https://drive.google.com/uc?export=download&id=1pXZCkMEXmTeseJzYwVENIvGRY6u17aMj" 
-               class="inline-flex items-center bg-gradient-to-r from-blue-600 to-blue-800 text-white px-8 py-3 rounded-lg button-hover-effect font-semibold">
-                <i class="fas fa-download mr-2"></i> Download Resume
-            </a>
+        <div
+          class="mb-8 card-hover-effect bg-white rounded-xl shadow-md overflow-hidden p-6 timeline-item"
+        >
+          <div class="timeline-dot"></div>
+          <div
+            class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-2"
+          >
+            <h3 class="text-xl font-bold text-gray-800">
+              TeKSystems Global Services Pvt. Ltd. (Client: HSBC Bank)
+            </h3>
+            <p class="text-gray-600 font-medium">March 2025 - Present</p>
+          </div>
+          <p class="text-blue-600 font-semibold mb-4">
+            Senior Software Engineer
+          </p>
+          <ul class="space-y-3">
+            <li class="flex">
+              <span class="text-blue-500 mr-2">•</span>
+              <span
+                ><strong>Microservices &amp; Banking Workflows:</strong> Develop
+                and maintain Java and Spring Boot microservices supporting
+                critical banking workflows, using REST APIs and ActiveMQ for
+                reliable service integration.</span
+              >
+            </li>
+            <li class="flex">
+              <span class="text-blue-500 mr-2">•</span>
+              <span
+                ><strong>Trade Migration:</strong> Build and enhance Trade
+                Migration services, focusing on clean architecture, performance,
+                and integration between legacy and modern systems.</span
+              >
+            </li>
+            <li class="flex">
+              <span class="text-blue-500 mr-2">•</span>
+              <span
+                ><strong>XML Processing &amp; JAXB:</strong> Implemented XML
+                processing and JAXB marshalling/unmarshalling to support Trade
+                Event Message integration across systems.</span
+              >
+            </li>
+            <li class="flex">
+              <span class="text-blue-500 mr-2">•</span>
+              <span
+                ><strong>FXPT Product Mapping:</strong> Developed FXPT
+                product-type mapping logic to transform and route data
+                accurately between upstream and downstream services.</span
+              >
+            </li>
+            <li class="flex">
+              <span class="text-blue-500 mr-2">•</span>
+              <span
+                ><strong>Message-Driven Components:</strong> Built JMS
+                listener-based, message-driven components to support reliable
+                asynchronous communication between banking services.</span
+              >
+            </li>
+            <li class="flex">
+              <span class="text-blue-500 mr-2">•</span>
+              <span
+                ><strong>User Interface Development:</strong> Develop responsive
+                internal UI modules using React.js, TypeScript, Redux, and
+                Bootstrap.</span
+              >
+            </li>
+            <li class="flex">
+              <span class="text-blue-500 mr-2">•</span>
+              <span
+                ><strong>Performance &amp; Unit Testing:</strong> Optimize
+                database interactions and service performance; write unit tests
+                using JUnit and Mockito to improve code quality and
+                reliability.</span
+              >
+            </li>
+            <li class="flex">
+              <span class="text-blue-500 mr-2">•</span>
+              <span
+                ><strong>Collaboration:</strong> Work with HSBC stakeholders and
+                engineering teams to clarify requirements, design solutions, and
+                deliver features in an Agile environment.</span
+              >
+            </li>
+          </ul>
         </div>
 
+        <div
+          class="mb-8 card-hover-effect bg-white rounded-xl shadow-md overflow-hidden p-6 timeline-item"
+        >
+          <div class="timeline-dot"></div>
+          <div
+            class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-2"
+          >
+            <h3 class="text-xl font-bold text-gray-800">
+              eGain Communication Pvt. Ltd.
+            </h3>
+            <p class="text-gray-600 font-medium">August 2022 - February 2025</p>
+          </div>
+          <p class="text-blue-600 font-semibold mb-4">Software Engineer 1</p>
+          <ul class="space-y-3">
+            <li class="flex">
+              <span class="text-blue-500 mr-2">•</span>
+              <span
+                ><strong>User Interface Development:</strong> Implemented
+                responsive user interfaces using React.js, ensuring a seamless
+                user experience across various devices and screen sizes,
+                optimizing front-end performance and accessibility.</span
+              >
+            </li>
+            <li class="flex">
+              <span class="text-blue-500 mr-2">•</span>
+              <span
+                ><strong>API Development:</strong> Developed and maintained
+                RESTful APIs using Java and JavaScript, enabling efficient
+                communication between the front-end and back-end systems.
+                Applied best practices to ensure high availability and
+                scalability of the APIs.</span
+              >
+            </li>
+            <li class="flex">
+              <span class="text-blue-500 mr-2">•</span>
+              <span
+                ><strong>Database Management:</strong> Managed databases like
+                SQL Server and DynamoDB, focusing on data integrity,
+                scalability, and performance optimization. Collaborated with the
+                team to implement efficient database queries, migrations, and
+                maintenance.</span
+              >
+            </li>
+            <li class="flex">
+              <span class="text-blue-500 mr-2">•</span>
+              <span
+                ><strong>Unit Testing:</strong> Conducted comprehensive unit
+                testing using JUnit, ensuring application reliability,
+                stability, and performance. Applied various testing
+                methodologies to validate the functionality of APIs and user
+                interfaces.</span
+              >
+            </li>
+            <li class="flex">
+              <span class="text-blue-500 mr-2">•</span>
+              <span
+                ><strong>AWS Lambda & Cloud Deployment:</strong> Deployed,
+                executed, and optimized AWS Lambda functions using Java and
+                Node.js, ensuring efficient debugging and high operational
+                performance. Utilized AWS services to build and maintain
+                scalable, cloud-based applications.</span
+              >
+            </li>
+            <li class="flex">
+              <span class="text-blue-500 mr-2">•</span>
+              <span
+                ><strong>Troubleshooting & Customer Solutions:</strong> Actively
+                resolved software defects and customer-reported issues by
+                leveraging strong troubleshooting skills. Provided timely,
+                customer-focused solutions, ensuring minimal downtime and a
+                smooth user experience.</span
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div
+          class="card-hover-effect bg-white rounded-xl shadow-md overflow-hidden p-6 timeline-item"
+        >
+          <div class="timeline-dot"></div>
+          <div
+            class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-2"
+          >
+            <h3 class="text-xl font-bold text-gray-800">
+              Cognizant Technology Solutions
+            </h3>
+            <p class="text-gray-600 font-medium">January 2021 - July 2022</p>
+          </div>
+          <p class="text-blue-600 font-semibold mb-4">Programmer Analyst</p>
+          <ul class="space-y-3">
+            <li class="flex">
+              <span class="text-blue-500 mr-2">•</span>
+              <span
+                ><strong>API Development:</strong> Developed and maintained
+                RESTful APIs using Spring Boot and Node.js, ensuring scalability
+                and high performance.</span
+              >
+            </li>
+            <li class="flex">
+              <span class="text-blue-500 mr-2">•</span>
+              <span
+                ><strong>User Interface Development:</strong> Configured and
+                customized the new DirecTV UI to meet client requirements,
+                ensuring a seamless and responsive experience.</span
+              >
+            </li>
+            <li class="flex">
+              <span class="text-blue-500 mr-2">•</span>
+              <span
+                ><strong>Database Management:</strong> Supported database
+                migration of AT&T catalog products to Commerce Tools, optimizing
+                query performance and ensuring data integrity.</span
+              >
+            </li>
+            <li class="flex">
+              <span class="text-blue-500 mr-2">•</span>
+              <span
+                ><strong>Unit Testing:</strong> Used Postman for API testing and
+                implemented test scripts to validate backend functionality.
+                Also, wrote JUnit test cases to ensure code reliability and
+                maintainability.</span
+              >
+            </li>
+            <li class="flex">
+              <span class="text-blue-500 mr-2">•</span>
+              <span
+                ><strong>Cloud Deployment & Integration:</strong> Assisted in
+                migrating AT&T catalog products to Commerce Tools, leveraging
+                cloud solutions for scalability.</span
+              >
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="mb-12">
+        <h2
+          class="text-3xl font-bold text-gray-800 mb-6 heading-effect sm:text-2xl"
+        >
+          Education
+        </h2>
+        <div
+          class="card-hover-effect bg-white rounded-xl shadow-md overflow-hidden p-6"
+        >
+          <div
+            class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline"
+          >
+            <h3 class="text-xl font-bold text-gray-800">
+              Gyan Ganga College of Technology
+            </h3>
+            <p class="text-gray-600 font-medium">August 2016 - August 2020</p>
+          </div>
+          <p class="text-blue-600 font-semibold">
+            Bachelor of Engineering (Computer Science)
+          </p>
+          <p class="mt-2"><strong>CGPA:</strong> 8.02</p>
+        </div>
+      </section>
+
+      <!-- Technical Skills -->
+      <section class="mb-12">
+        <h2
+          class="text-3xl font-bold text-gray-800 mb-6 heading-effect sm:text-2xl"
+        >
+          Technical Skills
+        </h2>
+        <div
+          class="card-hover-effect bg-white rounded-xl shadow-md overflow-hidden p-6"
+        >
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <h3 class="font-bold text-lg text-gray-700 mb-2">
+                <i class="fas fa-code text-blue-500 mr-2"></i>
+                Languages & Frameworks
+              </h3>
+              <ul class="space-y-1">
+                <li class="flex items-center">
+                  <span class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
+                  <span
+                    >Java, Spring Boot, Spring MVC, JavaScript, TypeScript</span
+                  >
+                </li>
+                <li class="flex items-center">
+                  <span class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
+                  <span>React.js, Redux, Node.js, SQL</span>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-gray-700 mb-2">
+                <i class="fas fa-cogs text-blue-500 mr-2"></i>
+                Technologies & Tools
+              </h3>
+              <ul class="space-y-1">
+                <li class="flex items-center">
+                  <span class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
+                  <span>AWS, Microsoft SQL Server, ActiveMQ, JMS, JAXB</span>
+                </li>
+                <li class="flex items-center">
+                  <span class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
+                  <span>GitHub, Jira, JMeter, Jenkins, JUnit, Mockito</span>
+                </li>
+                <li class="flex items-center">
+                  <span class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
+                  <span>Postman, Terraform</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Certifications -->
+      <section class="mb-12">
+        <h2
+          class="text-3xl font-bold text-gray-800 mb-6 heading-effect sm:text-2xl"
+        >
+          Certifications
+        </h2>
+        <div
+          class="card-hover-effect bg-white rounded-xl shadow-md overflow-hidden p-6"
+        >
+          <ul class="space-y-4">
+            <li class="flex items-start">
+              <span class="text-blue-500 mr-3 mt-1"
+                ><i class="fas fa-certificate"></i
+              ></span>
+              <div>
+                <h3 class="font-bold text-gray-800">
+                  Build REST API with Spring Boot & Spring Data JPA
+                </h3>
+                <p class="text-gray-600">April 2022 - May 2022</p>
+                <p class="text-gray-700 mt-1">
+                  Completed Spring Boot and Spring Data JPA Udemy Course.
+                </p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <span class="text-blue-500 mr-3 mt-1"
+                ><i class="fas fa-certificate"></i
+              ></span>
+              <div>
+                <h3 class="font-bold text-gray-800">
+                  Spring MVC Udemy Certification
+                </h3>
+                <p class="text-gray-600">August 2021 - October 2021</p>
+                <p class="text-gray-700 mt-1">
+                  Completed Spring MVC Udemy Course.
+                </p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <span class="text-blue-500 mr-3 mt-1"
+                ><i class="fas fa-certificate"></i
+              ></span>
+              <div>
+                <h3 class="font-bold text-gray-800">
+                  Certified Advanced Java Programmer
+                </h3>
+                <p class="text-gray-600">November 2018 - December 2018</p>
+                <p class="text-gray-700 mt-1">
+                  Completed Advanced Java training during college.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Download Resume Button -->
+      <div class="text-center mt-8">
+        <a
+          href="https://drive.google.com/uc?export=download&id=13FQTvqx5ajqjuYU5T-dseY_v2hz-83WT"
+          class="inline-flex items-center bg-gradient-to-r from-blue-600 to-blue-800 text-white px-8 py-3 rounded-lg button-hover-effect font-semibold"
+        >
+          <i class="fas fa-download mr-2"></i> Download Resume
+        </a>
+      </div>
     </main>
 
     <!-- Footer -->
     <footer class="bg-gray-800 text-white py-6">
-        <div class="container mx-auto px-4 text-center">
-            <p class="mb-4">&copy; 2025 Rahul Kumar Patel. All Rights Reserved.</p>
+      <div class="container mx-auto px-4 text-center">
+        <p class="mb-4">&copy; 2025 Rahul Kumar Patel. All Rights Reserved.</p>
 
-            <!-- Icons for mobile, visible only in footer -->
-            <div class="sm:hidden flex justify-center space-x-6 mt-4">
-				<!-- Mail -->
-				<a href="mailto:rahulpatel.ji@outlook.com" target="_blank" class="text-gray-300 hover:text-white transition-colors text-xl">
-                    <i class="fas fa-envelope"></i>
-                </a>
-                <!-- GitHub -->
-                <a href="https://github.com/1998rahulpatel" target="_blank" class="text-gray-300 hover:text-white transition-colors text-xl">
-                    <i class="fab fa-github"></i>
-                </a>
-                <!-- LinkedIn -->
-                <a href="https://linkedin.com/in/1998rahulpatel" target="_blank" class="text-gray-300 hover:text-blue-400 transition-colors text-xl">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-                <!-- WhatsApp -->
-                <a href="https://wa.me/7770944694" target="_blank" class="text-gray-300 hover:text-green-400 transition-colors text-xl">
-                    <i class="fab fa-whatsapp"></i>
-                </a>
-            </div>
+        <!-- Icons for mobile, visible only in footer -->
+        <div class="sm:hidden flex justify-center space-x-6 mt-4">
+          <!-- Mail -->
+          <a
+            href="mailto:rahulpatel.ji@outlook.com"
+            target="_blank"
+            class="text-gray-300 hover:text-white transition-colors text-xl"
+          >
+            <i class="fas fa-envelope"></i>
+          </a>
+          <!-- GitHub -->
+          <a
+            href="https://github.com/1998rahulpatel"
+            target="_blank"
+            class="text-gray-300 hover:text-white transition-colors text-xl"
+          >
+            <i class="fab fa-github"></i>
+          </a>
+          <!-- LinkedIn -->
+          <a
+            href="https://linkedin.com/in/1998rahulpatel"
+            target="_blank"
+            class="text-gray-300 hover:text-blue-400 transition-colors text-xl"
+          >
+            <i class="fab fa-linkedin"></i>
+          </a>
+          <!-- WhatsApp -->
+          <a
+            href="https://wa.me/7770944694"
+            target="_blank"
+            class="text-gray-300 hover:text-green-400 transition-colors text-xl"
+          >
+            <i class="fab fa-whatsapp"></i>
+          </a>
         </div>
+      </div>
     </footer>
-
-</body>
+  </body>
 </html>
